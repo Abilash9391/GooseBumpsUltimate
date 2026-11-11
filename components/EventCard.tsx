@@ -114,8 +114,8 @@ export default function EventCard({ event }: { event: Event }) {
 
               {event.images!.length > 1 && (
                 <>
-                  <CarouselPrevious className="left-2 opacity-0 group-hover:opacity-100 transition-all duration-300 scale-90 group-hover:scale-100 bg-white/80 backdrop-blur-sm" />
-                  <CarouselNext className="right-2 opacity-0 group-hover:opacity-100 transition-all duration-300 scale-90 group-hover:scale-100 bg-white/80 backdrop-blur-sm" />
+                  <CarouselPrevious className="left-2 opacity-100 md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100 transition-all duration-300 scale-90 group-hover:scale-100 bg-white/80 backdrop-blur-sm" />
+                  <CarouselNext className="right-2 opacity-100 md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100 transition-all duration-300 scale-90 group-hover:scale-100 bg-white/80 backdrop-blur-sm" />
                 </>
               )}
             </Carousel>

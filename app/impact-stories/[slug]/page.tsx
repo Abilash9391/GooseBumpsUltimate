@@ -152,7 +152,7 @@ export default function ImpactStoryPage({ params }: PageProps) {
                 </p>
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
                   <Button size="lg" className="font-semibold uppercase tracking-wider" asChild>
-                    <Link href="/contact">
+                    <Link href="/contact#membership">
                       Join Our Community
                     </Link>
                   </Button>

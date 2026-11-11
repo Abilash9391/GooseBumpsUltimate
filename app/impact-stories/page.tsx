@@ -32,10 +32,10 @@ export default function ImpactStoriesPage() {
         <div className="container mx-auto px-4">
           <div className="text-center max-w-4xl mx-auto">
             <Badge variant="outline" className="mb-6 uppercase tracking-wider">Impact Stories</Badge>
-            <h1 className="font-display text-5xl md:text-6xl lg:text-7xl font-bold text-foreground tracking-tight mb-6">
+            <h1 className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-foreground tracking-tight mb-6 break-words">
               STORIES OF <span className="text-primary">TRANSFORMATION</span>
             </h1>
-            <p className="text-xl text-muted-foreground leading-relaxed">
+            <p className="text-lg sm:text-xl text-muted-foreground leading-relaxed">
               Every player and team has a unique journey. These stories showcase how Ultimate Frisbee
               has changed lives, built communities, and created lasting memories.
             </p>
@@ -159,7 +159,7 @@ export default function ImpactStoriesPage() {
               Join Goosebumps and become part of something bigger.
             </p>
             <Button size="lg" className="font-semibold uppercase tracking-wider" asChild>
-              <Link href="/contact">
+              <Link href="/contact#membership">
                 Start Your Journey <ChevronRight className="h-5 w-5 ml-2" />
               </Link>
             </Button>

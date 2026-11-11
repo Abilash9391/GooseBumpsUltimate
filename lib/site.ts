@@ -4,6 +4,10 @@ export const SITE_SHORT_NAME = "Goosebumps Ultimate";
 export const SITE_DESCRIPTION =
   "Goosebumps Ultimate Disc Club plays and grows Ultimate Frisbee, a self-refereed team sport built on the Spirit of the Game. Find our events, our vision and how to join.";
 export const CONTACT_EMAIL = "hello@goosebumpsultimate.com";
+/** Placeholder number: replace with the club's real phone. */
+export const CONTACT_PHONE = "556-879-9952";
+/** `tel:` link for CONTACT_PHONE (digits and a leading + only). */
+export const CONTACT_PHONE_HREF = `tel:${CONTACT_PHONE.replace(/[^\d+]/g, "")}`;
 export const INSTAGRAM_URL = "https://www.instagram.com/goosebumps_ultimate/";
 export const LOGO_PATH = "/images/logo.png";
 

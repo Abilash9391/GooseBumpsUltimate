@@ -1,9 +1,9 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { useRouter, usePathname } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -16,117 +16,48 @@ import { ThemeToggle } from "./ThemeToggle";
 
 /* ---------- NAV CONFIG (single source of truth) ---------- */
 const navLinks = [
-  { label: "Home", section: "home", href: "/", type: "section" },
-  { label: "Vision", href: "/vision", type: "page" },
-  { label: "Events", href: "/events", type: "page" },
-  { label: "Impact Stories", href: "/impact-stories", type: "page" },
-  { label: "About Game", href: "/about-game", type: "page" },
-  { label: "Contact Us", href: "/contact", type: "page" },
+  { label: "Home", href: "/" },
+  { label: "Vision", href: "/vision" },
+  { label: "Events", href: "/events" },
+  { label: "Impact Stories", href: "/impact-stories" },
+  { label: "About Game", href: "/about-game" },
+  { label: "Contact Us", href: "/contact" },
 ];
 
 /* ---------- COMPONENT ---------- */
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("home");
-
-  const router = useRouter();
   const pathname = usePathname();
-  const isHomePage = pathname === "/";
 
-  /* ---------- SCROLL SPY ---------- */
-  useEffect(() => {
-    if (!isHomePage) return;
+  const isActive = (href: string) =>
+    href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
 
-    const handleScroll = () => {
-      for (let i = navLinks.length - 1; i >= 0; i--) {
-        const link = navLinks[i];
-        if (link.type !== "section") continue;
-
-        const el = document.getElementById(link.section!);
-        if (el && el.getBoundingClientRect().top <= 100) {
-          setActiveSection(link.section!);
-          return;
-        }
-      }
-      setActiveSection("home");
-    };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
-
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [isHomePage]);
-
-  /* ---------- HANDLE HASH SCROLL ---------- */
-  useEffect(() => {
-    if (isHomePage && window.location.hash) {
-      const id = window.location.hash.slice(1);
-      setTimeout(() => {
-        document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
-      }, 100);
-    }
-  }, [isHomePage]);
-
-  /* ---------- NAVIGATION HANDLER ---------- */
-  const handleNavClick = useCallback(
-    (
-      e: React.MouseEvent<HTMLAnchorElement>,
-      link: (typeof navLinks)[0]
-    ) => {
-      e.preventDefault();
-
-      if (link.type === "page") {
-        router.push(link.href);
-      } else {
-        if (isHomePage) {
-          document
-            .getElementById(link.section!)
-            ?.scrollIntoView({ behavior: "smooth" });
-        } else {
-          router.push(`/#${link.section}`);
-        }
-      }
-
-      setIsOpen(false);
-    },
-    [isHomePage, router]
-  );
-
-  /* ---------- ACTIVE LINK ---------- */
-  const isActive = (link: (typeof navLinks)[0]) => {
-    if (link.type === "page") return pathname === link.href;
-    return isHomePage && activeSection === link.section;
-  };
-
-  const linkClass = (link: (typeof navLinks)[0], mobile = false) => {
+  const linkClass = (href: string, mobile = false) => {
     const base = mobile
       ? "text-lg font-medium uppercase tracking-wider py-2"
       : "text-sm font-medium uppercase tracking-wider";
 
     return `${base} transition-colors ${
-      isActive(link)
+      isActive(href)
         ? "text-primary"
         : "text-muted-foreground hover:text-primary"
     }`;
   };
 
+  const closeMenu = () => setIsOpen(false);
+
   /* ---------- RENDER ---------- */
   const renderLinks = (mobile = false) =>
     navLinks.map((link) => (
-      <a
-        key={link.label}
-        href={
-          link.type === "page"
-            ? link.href
-            : link.section === "home"
-            ? "/"
-            : `#${link.section}`
-        }
-        onClick={(e) => handleNavClick(e, link)}
-        className={linkClass(link, mobile)}
+      <Link
+        key={link.href}
+        href={link.href}
+        onClick={mobile ? closeMenu : undefined}
+        aria-current={isActive(link.href) ? "page" : undefined}
+        className={linkClass(link.href, mobile)}
       >
         {link.label}
-      </a>
+      </Link>
     ));
 
   return (
@@ -179,10 +110,14 @@ export function Navbar() {
                   Navigation Menu
                 </SheetTitle>
 
-                <div className="flex items-center gap-3 mb-8">
+                <Link
+                  href="/"
+                  onClick={closeMenu}
+                  className="flex items-center gap-3 mb-8 w-fit no-underline"
+                >
                   <Image
                     src="/images/logo.png"
-                    alt=""
+                    alt="Goosebumps Ultimate Disc Club home"
                     width={40}
                     height={40}
                     className="w-10 h-10"
@@ -193,7 +128,7 @@ export function Navbar() {
                       ULTIMATE DISC CLUB
                     </span>
                   </div>
-                </div>
+                </Link>
 
                 <nav className="flex flex-col gap-4">
                   {renderLinks(true)}

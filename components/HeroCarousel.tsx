@@ -48,7 +48,7 @@ export function HeroCarousel() {
   }, [api]);
 
   return (
-    <section id="home" className="relative h-screen w-full overflow-hidden">
+    <section id="home" className="relative h-screen h-svh w-full overflow-hidden">
       <Carousel
         setApi={setApi}
         opts={{ loop: true }}
@@ -57,7 +57,7 @@ export function HeroCarousel() {
       >
         <CarouselContent className="h-full ml-0">
           {slides.map((slide, index) => (
-            <CarouselItem key={index} className="h-screen pl-0 relative">
+            <CarouselItem key={index} className="h-screen h-svh pl-0 relative">
               <div className="absolute inset-0">
                 <Image
                   src={slide.image}
@@ -81,7 +81,7 @@ export function HeroCarousel() {
         </div>
 
         {/* Controls */}
-        <div className="absolute bottom-8 left-4 right-4 container mx-auto px-4 flex items-center justify-between">
+        <div className="absolute bottom-8 inset-x-0 container mx-auto px-4 flex items-center justify-between">
           
           {/* Arrows */}
           <div className="flex items-center gap-3">
@@ -89,6 +89,7 @@ export function HeroCarousel() {
               variant="outline"
               size="icon"
               className="rounded-full border-muted-foreground/30 hover:border-primary hover:bg-primary/10 transition"
+              type="button"
               onClick={scrollPrev}
               disabled={!api}
             >
@@ -100,6 +101,7 @@ export function HeroCarousel() {
               variant="outline"
               size="icon"
               className="rounded-full border-muted-foreground/30 hover:border-primary hover:bg-primary/10 transition"
+              type="button"
               onClick={scrollNext}
               disabled={!api}
             >
@@ -113,14 +115,20 @@ export function HeroCarousel() {
             {slides.map((_, index) => (
               <button
                 key={index}
+                type="button"
                 onClick={() => api?.scrollTo(index)}
-                className={`h-1 rounded-full transition-all duration-300 ${
-                  current === index
-                    ? "w-8 bg-primary"
-                    : "w-4 bg-muted-foreground/40 hover:bg-muted-foreground"
-                }`}
+                className="group py-3"
                 aria-label={`Go to slide ${index + 1}`}
-              />
+                aria-current={current === index ? "true" : undefined}
+              >
+                <span
+                  className={`block h-1 rounded-full transition-all duration-300 ${
+                    current === index
+                      ? "w-8 bg-primary"
+                      : "w-4 bg-muted-foreground/40 group-hover:bg-muted-foreground"
+                  }`}
+                />
+              </button>
             ))}
           </div>
         </div>

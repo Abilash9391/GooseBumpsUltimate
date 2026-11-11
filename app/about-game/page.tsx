@@ -155,7 +155,7 @@ export default function AboutGame() {
             Join Goosebumps Ultimate Disc Club and experience the sport that's changing lives. All skill levels welcome!
           </p>
           <Button size="lg" asChild className="uppercase tracking-wider font-semibold group">
-            <Link href="/contact">
+            <Link href="/contact#membership">
               Join the Club
               <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
             </Link>

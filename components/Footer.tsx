@@ -1,7 +1,10 @@
 "use client";
 
+import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { toast } from "sonner";
+import { navigateToHash } from "@/hooks/use-location-hash";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -35,17 +38,17 @@ const footerSections = [
   {
     title: "Events",
     links: [
-      { label: "Upcoming Events", href: "/events" },
-      { label: "Past Events", href: "/events" },
-      { label: "Ask About an Event", href: "/contact" },
+      { label: "Upcoming Events", href: "/events#upcoming" },
+      { label: "Past Events", href: "/events#past" },
+      { label: "Ask About an Event", href: "/contact#events" },
     ],
   },
   {
     title: "Connect",
     links: [
-      { label: "Join the Club", href: "/contact" },
-      { label: "Partner With Us", href: "/contact" },
-      { label: "Volunteer", href: "/contact" },
+      { label: "Join the Club", href: "/contact#membership" },
+      { label: "Partner With Us", href: "/contact#sponsorship" },
+      { label: "Volunteer", href: "/contact#general" },
     ],
   },
 ];
@@ -64,6 +67,46 @@ const socialLinks = [
 /* ================= COMPONENT ================= */
 
 export function Footer() {
+  // Pages are statically built, so read the year on the client after mount.
+  const [year, setYear] = useState(2026);
+  const [subscribing, setSubscribing] = useState(false);
+
+  useEffect(() => {
+    setYear(new Date().getFullYear());
+  }, []);
+
+  const handleSubscribe = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const email = new FormData(form).get("email");
+
+    setSubscribing(true);
+    try {
+      const res = await fetch("/api/newsletter", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email }),
+      });
+      const result = await res.json().catch(() => ({}));
+
+      if (!res.ok) {
+        toast.error(
+          typeof result.error === "string"
+            ? result.error
+            : "Couldn't subscribe right now. Please try again later."
+        );
+        return;
+      }
+
+      toast.success("Thanks! You're on the list.");
+      form.reset();
+    } catch {
+      toast.error("Couldn't subscribe right now. Please try again later.");
+    } finally {
+      setSubscribing(false);
+    }
+  };
+
   return (
     <footer className="bg-card border-t">
       {/* Newsletter */}
@@ -79,18 +122,23 @@ export function Footer() {
           </div>
 
           <form
-            onSubmit={(e) => e.preventDefault()}
+            onSubmit={handleSubscribe}
             className="flex gap-3 w-full lg:w-auto"
             aria-label="Newsletter subscription form"
           >
             <Input
               type="email"
+              name="email"
+              autoComplete="email"
               required
+              maxLength={254}
               placeholder="Enter your email"
-              className="sm:w-64"
+              className="min-w-0 sm:w-64"
               aria-label="Email address"
             />
-            <Button type="submit">Subscribe</Button>
+            <Button type="submit" disabled={subscribing} className="shrink-0">
+              {subscribing ? "Subscribing..." : "Subscribe"}
+            </Button>
           </form>
         </div>
       </div>
@@ -159,6 +207,7 @@ export function Footer() {
                 <li key={link.label}>
                   <Link
                     href={link.href}
+                    onClick={(e) => navigateToHash(e, link.href)}
                     className="text-sm text-muted-foreground 
                     hover:text-primary 
                     focus:text-primary 
@@ -177,7 +226,7 @@ export function Footer() {
       {/* Bottom */}
       <div className="border-t">
         <div className="container mx-auto px-4 py-6 flex flex-col md:flex-row justify-between text-sm text-muted-foreground gap-4">
-          <p>© 2026 Goosebumps Ultimate Disc Club</p>
+          <p>© {year} Goosebumps Ultimate Disc Club</p>
 
           <div className="flex gap-6">
             <Link
