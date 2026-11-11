@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # GooseBumps - Next.js Full-Stack Application
 
 A modern full-stack web application built with Next.js, featuring user authentication, database integration, and real-time capabilities.
@@ -153,6 +152,9 @@ For production, make sure to:
 ## License
 
 This project is licensed under the MIT License.
-=======
-# GooseBumpsUltimate
->>>>>>> c3d741616ef01e809b9e1bde46f1841e10494755
+
+## Deployment
+
+- Production URL: https://goosebumpsultimate.com (canonical, non-www). `www` requests redirect to the apex domain (`next.config.js`).
+- Point the domain's DNS at your host in your registrar/hosting dashboard, then submit `https://goosebumpsultimate.com/sitemap.xml` in Google Search Console.
+- Contact form email uses Resend: set `RESEND_APIKEY` and `RESEND_FROM_EMAIL` (an address on a domain verified in Resend).

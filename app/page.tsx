@@ -1,11 +1,19 @@
+import type { Metadata } from "next";
 import { Navbar } from "@/components/Navbar";
 import { HeroCarousel } from "@/components/HeroCarousel";
 import { TaglineSection } from "@/components/TaglineSection";
-import { EventsSection } from "@/components/EventsSection";
-import { ScheduleSection } from "@/components/ScheduleSection";
-import { AchievementsSection } from "@/components/AchievementsSection";
-import { ContactSection } from "@/components/ContactSection";
 import { Footer } from "@/components/Footer";
+import { SITE_DESCRIPTION, SITE_NAME } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = {
+  ...pageMetadata({
+    title: `${SITE_NAME} | Ultimate Frisbee Club`,
+    description: SITE_DESCRIPTION,
+    path: "/",
+  }),
+  title: { absolute: `${SITE_NAME} | Ultimate Frisbee Club` },
+};
 
 export default function Home() {
   return (
@@ -13,7 +21,6 @@ export default function Home() {
       <Navbar />
       <HeroCarousel />
       <TaglineSection />
-      {/* <EventsSection /> */}
       <Footer />
     </main>
   );

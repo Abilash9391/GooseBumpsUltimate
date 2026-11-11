@@ -6,13 +6,13 @@ import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
-import { MapPin, Phone, Mail, Clock, Users, Calendar, Target, Handshake, ArrowRight } from "lucide-react";
+import { MapPin, Phone, Mail, Clock, Users, Calendar, Target, Handshake } from "lucide-react";
 import { toast } from "sonner";
-import Link from "next/link";
 import { useState, type ComponentType, type FormEvent } from "react";
 import { Footer } from "@/components/Footer";
 import { contactCategories, type ContactCategory } from "@/data/contacts";
 import { Navbar } from "@/components/Navbar";
+import { PageBreadcrumbs } from "@/components/Breadcrumbs";
 
 const iconMap: Record<string, ComponentType<Record<string, unknown>>> = {
   Users,
@@ -43,7 +43,8 @@ export default function ContactPage() {
     e.preventDefault();
     setLoading(true);
 
-    const formData = new FormData(e.currentTarget);
+    const form = e.currentTarget;
+    const formData = new FormData(form);
 
     const data = {
       firstName: formData.get("firstName"),
@@ -52,12 +53,13 @@ export default function ContactPage() {
       phone: formData.get("phone"),
       subject: formData.get("subject"),
       message: formData.get("message"),
-      toEmail: "your@gmail.com", // change to your email
+      category: selectedCategory.id,
     };
 
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
       });
 
@@ -66,25 +68,19 @@ export default function ContactPage() {
       if (!res.ok) throw new Error(result.error);
 
       toast.success("Message sent successfully!");
-      e.currentTarget.reset();
-    } catch (err) {
+      form.reset();
+    } catch {
       toast.error("Failed to send message");
     } finally {
       setLoading(false);
     }
   };
 
-  const handleScrollToSection = (sectionId: string) => {
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
-  };
-
   return (
     <main className="min-h-screen bg-background">
-      <Navbar/>
-      <section id="contact-hero" className="py-12 lg:py-16 bg-background">
+      <Navbar />
+      <PageBreadcrumbs items={[{ label: "Contact", href: "/contact" }]} />
+      <section id="contact-hero" className="pt-8 pb-12 lg:pb-16 bg-background">
         <div className="container mx-auto px-4">
           <div className="text-center max-w-3xl mx-auto mb-16">
             <Badge variant="outline" className="mb-4 uppercase tracking-wider">
@@ -147,16 +143,22 @@ export default function ContactPage() {
                 <form className="space-y-6" onSubmit={handleSubmit}>
                   <div className="grid sm:grid-cols-2 gap-4">
                     <div className="space-y-2">
-                      <Label>First Name</Label>
+                      <Label htmlFor="contact-firstName">First Name</Label>
                       <Input
+                        id="contact-firstName"
+                        name="firstName"
+                        autoComplete="given-name"
                         placeholder="Your first name"
                         className="bg-secondary border-border"
                         required
                       />
                     </div>
                     <div className="space-y-2">
-                      <Label>Last Name</Label>
+                      <Label htmlFor="contact-lastName">Last Name</Label>
                       <Input
+                        id="contact-lastName"
+                        name="lastName"
+                        autoComplete="family-name"
                         placeholder="Your last name"
                         className="bg-secondary border-border"
                         required
@@ -164,8 +166,11 @@ export default function ContactPage() {
                     </div>
                   </div>
                   <div className="space-y-2">
-                    <Label>Email</Label>
+                    <Label htmlFor="contact-email">Email</Label>
                     <Input
+                      id="contact-email"
+                      name="email"
+                      autoComplete="email"
                       type="email"
                       placeholder="you@example.com"
                       className="bg-secondary border-border"
@@ -173,24 +178,31 @@ export default function ContactPage() {
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label>Phone (Optional)</Label>
+                    <Label htmlFor="contact-phone">Phone (Optional)</Label>
                     <Input
+                      id="contact-phone"
+                      name="phone"
+                      autoComplete="tel"
                       type="tel"
                       placeholder="+91 98765 43210"
                       className="bg-secondary border-border"
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label>Subject</Label>
+                    <Label htmlFor="contact-subject">Subject</Label>
                     <Input
+                      id="contact-subject"
+                      name="subject"
                       placeholder="e.g. Inquiry about training sessions"
                       className="bg-secondary border-border"
                       required
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label>Message</Label>
+                    <Label htmlFor="contact-message">Message</Label>
                     <Textarea
+                      id="contact-message"
+                      name="message"
                       placeholder="Tell us more about your enquiry..."
                       rows={5}
                       className="bg-secondary border-border resize-none"
@@ -198,6 +210,7 @@ export default function ContactPage() {
                     />
                   </div>
                   <Button
+                    type="submit"
                     className="w-full uppercase tracking-wider font-semibold"
                     size="lg"
                     disabled={loading}
@@ -239,71 +252,3 @@ export default function ContactPage() {
     </main>
   );
 }
-// "use client";
-
-// import { useState, FormEvent } from "react";
-// import { toast } from "sonner";
-// import { Input } from "@/components/ui/input";
-// import { Textarea } from "@/components/ui/textarea";
-// import { Button } from "@/components/ui/button";
-
-// export default function ContactPage() {
-//   const [loading, setLoading] = useState(false);
-
-//   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
-//     e.preventDefault();
-//     setLoading(true);
-
-//     const formData = new FormData(e.currentTarget);
-
-//     const data = {
-//       firstName: formData.get("firstName"),
-//       lastName: formData.get("lastName"),
-//       email: formData.get("email"),
-//       phone: formData.get("phone"),
-//       subject: formData.get("subject"),
-//       message: formData.get("message"),
-//       toEmail: "your@gmail.com", // change to your email
-//     };
-
-//     try {
-//       const res = await fetch("/api/contact", {
-//         method: "POST",
-//         body: JSON.stringify(data),
-//       });
-
-//       const result = await res.json();
-
-//       if (!res.ok) throw new Error(result.error);
-
-//       toast.success("Message sent successfully!");
-//       e.currentTarget.reset();
-//     } catch (err) {
-//       toast.error("Failed to send message");
-//     } finally {
-//       setLoading(false);
-//     }
-//   };
-
-//   return (
-//     <main className="min-h-screen flex items-center justify-center bg-gray-100 p-6">
-//       <form
-//         onSubmit={handleSubmit}
-//         className="bg-white p-8 rounded-xl shadow-md w-full max-w-lg space-y-4"
-//       >
-//         <h2 className="text-2xl font-bold">Contact Us</h2>
-
-//         <Input name="firstName" placeholder="First Name" required />
-//         <Input name="lastName" placeholder="Last Name" required />
-//         <Input name="email" type="email" placeholder="Email" required />
-//         <Input name="phone" placeholder="Phone (optional)" />
-//         <Input name="subject" placeholder="Subject" required />
-//         <Textarea name="message" placeholder="Message" required />
-
-//         <Button type="submit" disabled={loading} className="w-full">
-//           {loading ? "Sending..." : "Send Message"}
-//         </Button>
-//       </form>
-//     </main>
-//   );
-// }

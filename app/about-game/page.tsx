@@ -1,4 +1,7 @@
+import type { Metadata } from "next";
 import { Navbar } from "@/components/Navbar";
+import { PageBreadcrumbs } from "@/components/Breadcrumbs";
+import { pageMetadata } from "@/lib/seo";
 import { Footer } from "@/components/Footer";
 import Link from "next/link";
 import {
@@ -39,13 +42,21 @@ const whyUltimate = [
   { icon: Disc, title: "Pure Joy", description: "There's nothing quite like the feeling of making a layout catch or throwing the perfect huck. Ultimate delivers pure athletic joy." },
 ];
 
+export const metadata: Metadata = pageMetadata({
+  title: "What Is Ultimate Frisbee? Rules and Why Play",
+  description:
+    "Learn what Ultimate Frisbee is, the basic rules of the field, scoring and movement, the Spirit of the Game, and why it's worth playing.",
+  path: "/about-game",
+});
+
 export default function AboutGame() {
   return (
     <main className="min-h-screen bg-background">
       <Navbar />
+      <PageBreadcrumbs items={[{ label: "About Ultimate", href: "/about-game" }]} />
 
       {/* Hero */}
-      <section className="pt-24 pb-16 md:pt-32 md:pb-24 bg-gradient-to-b from-secondary/20 to-background">
+      <section className="pt-8 pb-16 md:pt-12 md:pb-24 bg-gradient-to-b from-secondary/20 to-background">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto text-center">
             <span className="inline-flex items-center gap-2 text-sm uppercase tracking-[0.2em] text-primary font-semibold mb-4">
@@ -62,7 +73,7 @@ export default function AboutGame() {
       </section>
 
       {/* What is Ultimate */}
-      <section className="py-20 bg-background">
+      <section id="what-is-ultimate" className="py-20 bg-background scroll-mt-24">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
             <span className="text-sm uppercase tracking-[0.2em] text-primary font-semibold">The Basics</span>
@@ -85,7 +96,7 @@ export default function AboutGame() {
       </section>
 
       {/* Rules */}
-      <section className="py-20 bg-card">
+      <section id="rules" className="py-20 bg-card scroll-mt-24">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
             <span className="text-sm uppercase tracking-[0.2em] text-primary font-semibold">How to Play</span>
@@ -114,7 +125,7 @@ export default function AboutGame() {
       </section>
 
       {/* Why Ultimate */}
-      <section className="py-20 bg-background">
+      <section id="why-play" className="py-20 bg-background scroll-mt-24">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
             <span className="text-sm uppercase tracking-[0.2em] text-primary font-semibold">Why Play</span>
@@ -144,11 +155,22 @@ export default function AboutGame() {
             Join Goosebumps Ultimate Disc Club and experience the sport that's changing lives. All skill levels welcome!
           </p>
           <Button size="lg" asChild className="uppercase tracking-wider font-semibold group">
-            <Link href="/#contact">
+            <Link href="/contact">
               Join the Club
               <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
             </Link>
           </Button>
+          <p className="mt-6 text-muted-foreground">
+            Or see{" "}
+            <Link href="/events" className="text-primary font-semibold hover:underline">
+              upcoming events
+            </Link>{" "}
+            and read about{" "}
+            <Link href="/vision" className="text-primary font-semibold hover:underline">
+              our vision
+            </Link>
+            .
+          </p>
         </div>
       </section>
 

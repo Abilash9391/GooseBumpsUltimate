@@ -37,7 +37,7 @@ export function TaglineSection() {
               </Link>
             </Button>
             <Button size="lg" variant="outline" asChild className="uppercase tracking-wider font-semibold">
-              <a href="/events">Upcoming Events</a>
+              <Link href="/events">Upcoming Events</Link>
             </Button>
           </div>
 
