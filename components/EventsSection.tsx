@@ -34,7 +34,7 @@ export function EventsSection() {
             </h1>
           </div>
 
-          <Button variant="link" asChild className="text-primary uppercase gap-1 p-0">
+          <Button variant="link" asChild className="text-primary uppercase gap-1 p-0 h-auto">
             <Link href="/contact">
               Ask about an event <ChevronRight className="h-4 w-4" />
             </Link>

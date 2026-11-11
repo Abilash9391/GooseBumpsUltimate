@@ -162,11 +162,11 @@ export default function AboutGame() {
           </Button>
           <p className="mt-6 text-muted-foreground">
             Or see{" "}
-            <Link href="/events" className="text-primary font-semibold hover:underline">
+            <Link href="/events" className="text-primary font-semibold">
               upcoming events
             </Link>{" "}
             and read about{" "}
-            <Link href="/vision" className="text-primary font-semibold hover:underline">
+            <Link href="/vision" className="text-primary font-semibold">
               our vision
             </Link>
             .

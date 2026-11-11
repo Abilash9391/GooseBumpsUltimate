@@ -49,24 +49,24 @@ export function ContactSection() {
               <div className="grid sm:grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <Label>First Name</Label>
-                  <Input placeholder="Your first name" className="bg-secondary border-border" required />
+                  <Input placeholder="Your first name" className="bg-muted border-border" required />
                 </div>
                 <div className="space-y-2">
                   <Label>Last Name</Label>
-                  <Input placeholder="Your last name" className="bg-secondary border-border" required />
+                  <Input placeholder="Your last name" className="bg-muted border-border" required />
                 </div>
               </div>
               <div className="space-y-2">
                 <Label>Email</Label>
-                <Input type="email" placeholder="you@example.com" className="bg-secondary border-border" required />
+                <Input type="email" placeholder="you@example.com" className="bg-muted border-border" required />
               </div>
               <div className="space-y-2">
                 <Label>Subject</Label>
-                <Input placeholder="e.g. Want to join the club" className="bg-secondary border-border" required />
+                <Input placeholder="e.g. Want to join the club" className="bg-muted border-border" required />
               </div>
               <div className="space-y-2">
                 <Label>Message</Label>
-                <Textarea placeholder="Tell us about yourself and your interest in Ultimate..." rows={5} className="bg-secondary border-border resize-none" required />
+                <Textarea placeholder="Tell us about yourself and your interest in Ultimate..." rows={5} className="bg-muted border-border resize-none" required />
               </div>
               <Button className="w-full uppercase tracking-wider font-semibold" size="lg" disabled={loading}>
                 {loading ? "Sending..." : "Send Message"}

@@ -92,15 +92,15 @@ export function VisionSection() {
 
         <p className="mt-16 text-center text-muted-foreground">
           New to the sport?{" "}
-          <Link href="/about-game" className="text-primary font-semibold hover:underline">
+          <Link href="/about-game" className="text-primary font-semibold">
             Learn how Ultimate is played
           </Link>
           , see our{" "}
-          <Link href="/events" className="text-primary font-semibold hover:underline">
+          <Link href="/events" className="text-primary font-semibold">
             upcoming events
           </Link>{" "}
           or{" "}
-          <Link href="/contact" className="text-primary font-semibold hover:underline">
+          <Link href="/contact" className="text-primary font-semibold">
             get in touch to join
           </Link>
           .

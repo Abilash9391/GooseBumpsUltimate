@@ -31,7 +31,7 @@ export default function NotFound() {
             <ul className="flex flex-wrap justify-center gap-x-6 gap-y-3">
               {PUBLIC_PAGES.filter((p) => p.path !== "/").map((page) => (
                 <li key={page.path}>
-                  <Link href={page.path} className="text-primary font-semibold hover:underline">
+                  <Link href={page.path} className="text-primary font-semibold">
                     {page.title}
                   </Link>
                 </li>

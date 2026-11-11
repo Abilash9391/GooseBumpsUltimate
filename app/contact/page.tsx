@@ -149,7 +149,7 @@ export default function ContactPage() {
                         name="firstName"
                         autoComplete="given-name"
                         placeholder="Your first name"
-                        className="bg-secondary border-border"
+                        className="bg-muted border-border"
                         required
                       />
                     </div>
@@ -160,7 +160,7 @@ export default function ContactPage() {
                         name="lastName"
                         autoComplete="family-name"
                         placeholder="Your last name"
-                        className="bg-secondary border-border"
+                        className="bg-muted border-border"
                         required
                       />
                     </div>
@@ -173,7 +173,7 @@ export default function ContactPage() {
                       autoComplete="email"
                       type="email"
                       placeholder="you@example.com"
-                      className="bg-secondary border-border"
+                      className="bg-muted border-border"
                       required
                     />
                   </div>
@@ -185,7 +185,7 @@ export default function ContactPage() {
                       autoComplete="tel"
                       type="tel"
                       placeholder="+91 98765 43210"
-                      className="bg-secondary border-border"
+                      className="bg-muted border-border"
                     />
                   </div>
                   <div className="space-y-2">
@@ -194,7 +194,7 @@ export default function ContactPage() {
                       id="contact-subject"
                       name="subject"
                       placeholder="e.g. Inquiry about training sessions"
-                      className="bg-secondary border-border"
+                      className="bg-muted border-border"
                       required
                     />
                   </div>
@@ -205,7 +205,7 @@ export default function ContactPage() {
                       name="message"
                       placeholder="Tell us more about your enquiry..."
                       rows={5}
-                      className="bg-secondary border-border resize-none"
+                      className="bg-muted border-border resize-none"
                       required
                     />
                   </div>

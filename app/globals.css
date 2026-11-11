@@ -262,6 +262,10 @@
     transition: width var(--duration-normal) var(--ease-out);
   }
 
+  a.no-underline::after {
+    content: none;
+  }
+
   a:hover::after {
     width: 100%;
   }
