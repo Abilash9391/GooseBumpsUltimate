@@ -4,11 +4,12 @@ import Link from "next/link";
 import Image from "next/image";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { impactStories, getStoryBySlug } from "@/data/impact-stories";
-import { ArrowLeft, User, Users, Calendar, MapPin } from "lucide-react";
+import { User, Users } from "lucide-react";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { pageMetadata } from "@/lib/seo";
 
 interface PageProps {
   params: {
@@ -16,19 +17,23 @@ interface PageProps {
   };
 }
 
+export const dynamicParams = false;
+
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const story = getStoryBySlug(params.slug);
 
   if (!story) {
-    return {
-      title: "Story Not Found | Goosebumps Ultimate Disc Club",
-    };
+    return { title: "Story Not Found", robots: { index: false } };
   }
 
-  return {
-    title: `${story.name}'s Journey | Impact Stories | Goosebumps Ultimate Disc Club`,
-    description: story.story,
-  };
+  const hasShareableImage = !story.image.startsWith("data:");
+
+  return pageMetadata({
+    title: `${story.name}: ${story.type === "player" ? "Player" : "Team"} Story`,
+    description: story.story.replace(/\.{3}$/, "").slice(0, 160),
+    path: `/impact-stories/${story.slug}`,
+    images: hasShareableImage ? [{ url: story.image, alt: story.name }] : undefined,
+  });
 }
 
 export async function generateStaticParams() {
@@ -44,6 +49,8 @@ export default function ImpactStoryPage({ params }: PageProps) {
     notFound();
   }
 
+  const moreStories = impactStories.filter((s) => s.id !== story.id).slice(0, 3);
+
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
@@ -52,13 +59,13 @@ export default function ImpactStoryPage({ params }: PageProps) {
       <section className="pt-32 pb-20 lg:pt-40 lg:pb-32 bg-gradient-to-br from-primary/5 via-background to-secondary/5">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
-            <Link
-              href="/impact-stories"
-              className="inline-flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors mb-8"
-            >
-              <ArrowLeft className="h-4 w-4" />
-              Back to Impact Stories
-            </Link>
+            <Breadcrumbs
+              className="mb-8"
+              items={[
+                { label: "Impact Stories", href: "/impact-stories" },
+                { label: story.name, href: `/impact-stories/${story.slug}` },
+              ]}
+            />
 
             <div className="flex items-center gap-4 mb-6">
               <div className="w-16 h-16 rounded-xl bg-primary/20 flex items-center justify-center">
@@ -81,8 +88,11 @@ export default function ImpactStoryPage({ params }: PageProps) {
             <div className="aspect-[16/9] relative overflow-hidden rounded-xl mb-8">
               <Image
                 src={story.image}
-                alt={story.name}
+                alt={`Photo for the story "${story.name}"`}
                 fill
+                priority
+                sizes="(max-width: 896px) 100vw, 896px"
+                unoptimized={story.image.startsWith("data:")}
                 className="object-cover"
               />
             </div>
@@ -108,6 +118,29 @@ export default function ImpactStoryPage({ params }: PageProps) {
               </div>
             </div>
 
+            {moreStories.length > 0 && (
+              <nav aria-labelledby="more-stories" className="mt-16 pt-16 border-t border-border">
+                <h2 id="more-stories" className="font-display text-2xl font-bold text-foreground mb-6">
+                  More Impact Stories
+                </h2>
+                <ul className="grid sm:grid-cols-3 gap-4">
+                  {moreStories.map((other) => (
+                    <li key={other.id}>
+                      <Link
+                        href={`/impact-stories/${other.slug}`}
+                        className="block rounded-lg border border-border p-4 hover:border-primary/50 transition-colors"
+                      >
+                        <span className="font-semibold text-foreground">{other.name}</span>
+                        <span className="block text-sm text-muted-foreground line-clamp-2 mt-1">
+                          {other.story}
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            )}
+
             {/* Call to Action */}
             <div className="mt-16 pt-16 border-t border-border">
               <div className="text-center">
@@ -119,7 +152,7 @@ export default function ImpactStoryPage({ params }: PageProps) {
                 </p>
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
                   <Button size="lg" className="font-semibold uppercase tracking-wider" asChild>
-                    <Link href="/contact">
+                    <Link href="/contact#membership">
                       Join Our Community
                     </Link>
                   </Button>

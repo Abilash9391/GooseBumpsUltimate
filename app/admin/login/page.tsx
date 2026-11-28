@@ -2,12 +2,13 @@
 
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { Lock, User, KeyRound } from "lucide-react";
+import { Lock, User, KeyRound, Eye, EyeOff } from "lucide-react";
 import { signIn, useSession } from "next-auth/react";
 
 export default function AdminLogin() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [otp, setOtp] = useState("");
 
   const [otpSent, setOtpSent] = useState(false);
@@ -198,14 +199,23 @@ export default function AdminLogin() {
                   <div className="relative">
                     <Lock className="absolute left-3 top-3 h-4 w-4" />
                     <input
-                      type="password"
+                      type={showPassword ? "text" : "password"}
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       disabled={isLoading || isBlocked}
                       required
-                      className="w-full pl-9 py-2 border rounded-md"
+                      className="w-full pl-9 pr-10 py-2 border rounded-md"
                       placeholder="Enter password"
                     />
+                    <button
+                      type="button"
+                      onClick={() => setShowPassword((s) => !s)}
+                      aria-label={showPassword ? "Hide password" : "Show password"}
+                      aria-pressed={showPassword}
+                      className="absolute right-3 top-2.5 text-muted-foreground hover:text-foreground"
+                    >
+                      {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                    </button>
                   </div>
                 </div>
               )}

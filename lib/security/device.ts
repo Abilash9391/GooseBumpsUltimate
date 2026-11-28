@@ -1,12 +1,17 @@
 import { prisma } from "@/lib/prisma";
 
+// deviceId is not unique in the schema, so upsert-by-deviceId isn't possible.
 export async function trackDevice(data: any) {
-  return prisma.device.upsert({
+  const existing = await prisma.device.findFirst({
     where: { deviceId: data.deviceId },
-    update: {
-      ip: data.ip,
-      lastSeen: new Date(),
-    },
-    create: data,
   });
+
+  if (existing) {
+    return prisma.device.update({
+      where: { id: existing.id },
+      data: { ip: data.ip, lastSeen: new Date() },
+    });
+  }
+
+  return prisma.device.create({ data });
 }

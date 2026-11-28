@@ -1,3 +1,5 @@
+export const dynamic = "force-dynamic";
+
 // import { prisma } from "@/lib/prisma";
 // import { generateOTP, getExpiry } from "@/lib/otp";
 // import { sendOTPEmail } from "@/lib/mail";

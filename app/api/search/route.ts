@@ -1,3 +1,5 @@
+export const dynamic = "force-dynamic";
+
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 
@@ -62,20 +64,7 @@ export async function GET(request: NextRequest) {
       results.users = users;
     }
 
-    // Search books
-    if (type === "all" || type === "books") {
-      const books = await prisma.book.findMany({
-        where: {
-          OR: [
-            { title: { contains: searchTerm, mode: "insensitive" } },
-            { author: { contains: searchTerm, mode: "insensitive" } },
-            { description: { contains: searchTerm, mode: "insensitive" } },
-          ],
-        },
-        take: limit,
-      });
-      results.books = books;
-    }
+    // There is no Book model in the schema; books stays an empty list.
 
     return NextResponse.json(results);
   } catch (error) {

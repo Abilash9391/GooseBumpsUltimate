@@ -35,7 +35,7 @@ export default function AdminSidebar() {
     <aside className="w-64 border-r bg-sidebar-background flex flex-col">
       <div className="p-4 border-b">
         <Link href="/admin/dashboard" className="flex items-center gap-3">
-          <img src="/images/logo.png" className="w-8 h-8" />
+          <img src="/images/logo.png" alt="" className="w-8 h-8" />
           <div>
             <span className="font-bold text-sm block">GOOSEBUMPS</span>
             <span className="text-[10px] text-muted-foreground">

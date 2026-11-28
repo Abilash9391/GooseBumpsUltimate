@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Target, Users, Trophy, Heart, Zap, Globe } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -22,13 +23,13 @@ const goals = [
 
 export function VisionSection() {
   return (
-    <section id="vision" className="py-20 md:py-28 bg-background">
+    <section id="vision" className="pt-8 pb-20 md:pb-28 bg-background">
       <div className="container mx-auto px-4">
         <div className="text-center mb-16">
           <span className="text-sm uppercase tracking-[0.2em] text-primary font-semibold">Our Vision</span>
-          <h2 className="font-display text-3xl md:text-5xl font-bold text-foreground mt-3 text-balance">
+          <h1 className="font-display text-3xl md:text-5xl font-bold text-foreground mt-3 text-balance">
             Building the Future of Ultimate
-          </h2>
+          </h1>
           <p className="mt-4 text-muted-foreground max-w-2xl mx-auto text-balance">
             More than a team, we are a movement dedicated to growing the sport we love and creating lasting impact in our community.
           </p>
@@ -88,6 +89,22 @@ export function VisionSection() {
             </div>
           </TabsContent>
         </Tabs>
+
+        <p className="mt-16 text-center text-muted-foreground">
+          New to the sport?{" "}
+          <Link href="/about-game" className="text-primary font-semibold">
+            Learn how Ultimate is played
+          </Link>
+          , see our{" "}
+          <Link href="/events" className="text-primary font-semibold">
+            upcoming events
+          </Link>{" "}
+          or{" "}
+          <Link href="/contact" className="text-primary font-semibold">
+            get in touch to join
+          </Link>
+          .
+        </p>
       </div>
     </section>
   );

@@ -8,11 +8,15 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { getStoriesByType } from "@/data/impact-stories";
 import { ChevronRight, Users, User } from "lucide-react";
+import { PageBreadcrumbs } from "@/components/Breadcrumbs";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Impact Stories | Goosebumps Ultimate Disc Club",
-  description: "Discover the inspiring stories of players and teams whose lives have been transformed by Ultimate Frisbee.",
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Impact Stories from Players and Teams",
+  description:
+    "Discover the stories of players and teams whose lives have been changed by Ultimate Frisbee at Goosebumps Ultimate Disc Club.",
+  path: "/impact-stories",
+});
 
 export default function ImpactStoriesPage() {
   const playerStories = getStoriesByType("player");
@@ -21,16 +25,17 @@ export default function ImpactStoriesPage() {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
+      <PageBreadcrumbs items={[{ label: "Impact Stories", href: "/impact-stories" }]} />
 
       {/* Hero Section */}
-      <section className="pt-32 pb-20 lg:pt-40 lg:pb-32 bg-gradient-to-br from-primary/5 via-background to-secondary/5">
+      <section className="pt-8 pb-20 lg:pt-12 lg:pb-32 bg-gradient-to-br from-primary/5 via-background to-secondary/5">
         <div className="container mx-auto px-4">
           <div className="text-center max-w-4xl mx-auto">
             <Badge variant="outline" className="mb-6 uppercase tracking-wider">Impact Stories</Badge>
-            <h1 className="font-display text-5xl md:text-6xl lg:text-7xl font-bold text-foreground tracking-tight mb-6">
+            <h1 className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-foreground tracking-tight mb-6 break-words">
               STORIES OF <span className="text-primary">TRANSFORMATION</span>
             </h1>
-            <p className="text-xl text-muted-foreground leading-relaxed">
+            <p className="text-lg sm:text-xl text-muted-foreground leading-relaxed">
               Every player and team has a unique journey. These stories showcase how Ultimate Frisbee
               has changed lives, built communities, and created lasting memories.
             </p>
@@ -61,8 +66,10 @@ export default function ImpactStoriesPage() {
                 <div className="aspect-[4/3] relative overflow-hidden">
                   <Image
                     src={story.image}
-                    alt={story.name}
+                    alt={`Photo for the story "${story.name}"`}
                     fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    unoptimized={story.image.startsWith("data:")}
                     className="object-cover group-hover:scale-105 transition-transform duration-300"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
@@ -111,8 +118,10 @@ export default function ImpactStoriesPage() {
                 <div className="aspect-[4/3] relative overflow-hidden">
                   <Image
                     src={story.image}
-                    alt={story.name}
+                    alt={`Photo for the story "${story.name}"`}
                     fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    unoptimized={story.image.startsWith("data:")}
                     className="object-cover group-hover:scale-105 transition-transform duration-300"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
@@ -150,7 +159,7 @@ export default function ImpactStoriesPage() {
               Join Goosebumps and become part of something bigger.
             </p>
             <Button size="lg" className="font-semibold uppercase tracking-wider" asChild>
-              <Link href="/contact">
+              <Link href="/contact#membership">
                 Start Your Journey <ChevronRight className="h-5 w-5 ml-2" />
               </Link>
             </Button>

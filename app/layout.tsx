@@ -1,42 +1,62 @@
-// import type { Metadata } from "next";
-// import { AdminAuthProvider } from "@/components/providers/AdminAuthProvider";
-// import { Toaster } from "@/components/ui/toaster";
-// import { ThemeProvider } from "next-themes";
-// import  "./globals.css";
-
-// export const metadata: Metadata = {
-//   title: "GooseBumps",
-//   description: "A modern application with admin management",
-// };
-
-// export default function RootLayout({
-//   children,
-// }: {
-//   children: React.ReactNode;
-// }) {
-//   return (
-//     <html lang="en" suppressHydrationWarning>
-//       <body>
-//         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-//           <AdminAuthProvider>
-//             {children}
-//             <Toaster />
-//           </AdminAuthProvider>
-//         </ThemeProvider>
-//       </body>
-//     </html>
-//   );
-// }
-
 import type { Metadata } from "next";
 import { Toaster } from "@/components/ui/toaster";
+import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Providers } from "@/app/providers";
-import  "./globals.css";
+import { JsonLd } from "@/components/JsonLd";
+import {
+  CONTACT_EMAIL,
+  INSTAGRAM_URL,
+  LOGO_PATH,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_SHORT_NAME,
+  SITE_URL,
+} from "@/lib/site";
+import "./globals.css";
 
 export const metadata: Metadata = {
-  icons: "/favicon.ico",
-  title: "GooseBumps",
-  description: "A modern application with admin management",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: `${SITE_NAME} | Ultimate Frisbee Club`,
+    template: `%s | ${SITE_SHORT_NAME}`,
+  },
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    siteName: SITE_NAME,
+    url: "/",
+    title: SITE_NAME,
+    description: SITE_DESCRIPTION,
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_NAME,
+    description: SITE_DESCRIPTION,
+  },
+};
+
+const organizationSchema = {
+  "@context": "https://schema.org",
+  "@type": "SportsOrganization",
+  "@id": `${SITE_URL}/#organization`,
+  name: SITE_NAME,
+  url: SITE_URL,
+  logo: `${SITE_URL}${LOGO_PATH}`,
+  email: CONTACT_EMAIL,
+  sport: "Ultimate",
+  sameAs: [INSTAGRAM_URL],
+};
+
+const websiteSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${SITE_URL}/#website`,
+  name: SITE_NAME,
+  url: SITE_URL,
+  publisher: { "@id": `${SITE_URL}/#organization` },
 };
 
 export default function RootLayout({
@@ -46,62 +66,14 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      
       <body>
+        <JsonLd data={[organizationSchema, websiteSchema]} />
         <Providers>
           {children}
           <Toaster />
+          <Sonner />
         </Providers>
       </body>
     </html>
   );
 }
-
-
-// // import { Providers } from "@/components/Providers";
-// // import "./globals.css";
-// // import { Navbar } from "@/components/Navbar";
-
-// // export const metadata = {
-// //   title: "GooseBumps", 
-// //   icon: "./public/favicon.ico",
-// //   description: "A thrilling adventure game",
-// // };
-
-// // export default function RootLayout({
-// //   children,
-// // }: {
-// //   children: React.ReactNode;
-// // }) {
-// //   return (
-// //     <html lang="en">
-// //       <body>
-// //         <Navbar/>
-// //                <Providers>{children}</Providers>
-// //       </body>
-// //     </html>
-// //   );
-// // }
-
-// import type { Metadata } from "next";
-// import { AdminAuthProvider } from "@/components/providers/AdminAuthProvider";
-// import { Toaster } from "@/components/ui/toaster";
-// import "./globals.css";
-
-// export const metadata: Metadata = {
-//   title: "GooseBumps",
-//   description: "A modern application with admin management",
-// };
-
-// export default function RootLayout({ children }: { children: React.ReactNode }) {
-//   return (
-//     <html lang="en">
-//       <body>
-//         <AdminAuthProvider>
-//           {children}
-//           <Toaster />
-//         </AdminAuthProvider>
-//       </body>
-//     </html>
-//   );
-// }
